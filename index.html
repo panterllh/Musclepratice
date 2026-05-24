@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muscle Match Gym</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="selector-panel" aria-labelledby="app-title">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M7 26h6v-4H7v4Zm28 0h6v-4h-6v4ZM14 32h6V16h-6v16Zm14 0h6V16h-6v16Zm-7-10h6v4h-6v-4Z" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Workout recommender</p>
+            <h1 id="app-title">Muscle Match Gym</h1>
+          </div>
+        </div>
+
+        <div class="body-visual" aria-label="Muscle groups">
+          <svg class="body-map" viewBox="0 0 240 400" role="img" aria-label="Human muscle map">
+            <defs>
+              <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#f3b083" />
+                <stop offset="1" stop-color="#9f5b43" />
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="42" r="24" fill="url(#skin)" />
+            <path class="muscle-shape" data-muscle="shoulders" d="M78 92c12-25 72-25 84 0l-19 26H97L78 92Z" />
+            <path class="muscle-shape" data-muscle="chest" d="M96 118h48c5 18 2 36-24 41-26-5-29-23-24-41Z" />
+            <path class="muscle-shape" data-muscle="abs" d="M101 163h38l9 76H92l9-76Z" />
+            <path class="muscle-shape" data-muscle="biceps" d="M57 114c12 3 22 15 25 31l-12 58c-13-7-22-24-21-43l8-46Z" />
+            <path class="muscle-shape" data-muscle="triceps" d="M183 114c-12 3-22 15-25 31l12 58c13-7 22-24 21-43l-8-46Z" />
+            <path class="muscle-shape" data-muscle="forearms" d="M48 205c13 4 20 16 18 32l-10 70c-12-8-18-22-16-38l8-64Z" />
+            <path class="muscle-shape" data-muscle="forearms" d="M192 205c-13 4-20 16-18 32l10 70c12-8 18-22 16-38l-8-64Z" />
+            <path class="muscle-shape" data-muscle="quads" d="M93 245h49l-3 91c-14 10-29 10-44 0l-2-91Z" />
+            <path class="muscle-shape" data-muscle="glutes" d="M91 222c13 15 45 15 58 0l-6 33H97l-6-33Z" />
+            <path class="muscle-shape" data-muscle="hamstrings" d="M74 248h32l-6 87c-14 6-28 2-35-10l9-77Z" />
+            <path class="muscle-shape" data-muscle="hamstrings" d="M134 248h32l9 77c-7 12-21 16-35 10l-6-87Z" />
+            <path class="muscle-shape" data-muscle="calves" d="M73 332h29l-4 50H68l5-50Z" />
+            <path class="muscle-shape" data-muscle="calves" d="M138 332h29l5 50h-30l-4-50Z" />
+          </svg>
+        </div>
+
+        <nav class="muscle-list" aria-label="Choose muscle group" id="muscleList"></nav>
+      </section>
+
+      <section class="results-panel" aria-live="polite">
+        <div class="results-top">
+          <div>
+            <p class="eyebrow" id="selectedCategory">Arms</p>
+            <h2 id="selectedTitle">Triceps</h2>
+            <p id="selectedSummary">Pressing and extension moves for stronger upper arms.</p>
+          </div>
+          <div class="stat-strip" aria-label="Workout summary">
+            <span><strong id="exerciseCount">4</strong> poses</span>
+            <span><strong id="timeRange">18-28</strong> min</span>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Workout filters">
+          <div class="segmented" id="levelFilter">
+            <button type="button" class="active" data-level="all">All</button>
+            <button type="button" data-level="Beginner">Beginner</button>
+            <button type="button" data-level="Intermediate">Intermediate</button>
+            <button type="button" data-level="Advanced">Advanced</button>
+          </div>
+          <label class="toggle-line">
+            <input type="checkbox" id="homeOnly" />
+            <span>Home friendly</span>
+          </label>
+        </div>
+
+        <div class="routine-grid" id="exerciseGrid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
